@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buku Pendampingan Guru Wali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF6EC;
+    --paper-edge:#EDE5D0;
+    --ink:#1C2B44;
+    --ink-soft:#3D5170;
+    --gold:#B8903C;
+    --gold-light:#E8D6A6;
+    --sage:#5F7A61;
+    --sage-bg:#E8EFE4;
+    --maroon:#8A3A32;
+    --maroon-bg:#F4E4E1;
+    --text:#26262B;
+    --muted:#71706A;
+    --line:#DAD2BC;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  .app{
+    font-family:'IBM Plex Sans', sans-serif;
+    color:var(--text);
+    background:var(--paper);
+    max-width:1120px;
+    margin:0 auto;
+    border:1px solid var(--paper-edge);
+    border-radius:6px;
+    position:relative;
+    padding:0 0 3rem 0;
+  }
+  .app::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:6px;
+    background:linear-gradient(90deg, var(--ink) 0%, var(--ink) 60%, var(--gold) 60%, var(--gold) 100%);
+    border-radius:6px 6px 0 0;
+  }
+  h1,h2,h3{font-family:'Source Serif 4', serif; font-weight:600; color:var(--ink); margin:0;}
+  .masthead{
+    padding:2rem 2.5rem 1.25rem 2.5rem;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--gold); font-weight:500; margin-bottom:.4rem;
+  }
+  .masthead h1{font-size:26px; letter-spacing:-.01em;}
+  .masthead .sub{font-size:13px; color:var(--muted); margin-top:.35rem; font-style:italic;}
+  .profil-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:1rem 1.5rem; margin-top:1.5rem;
+  }
+  .field label{display:block; font-size:11px; font-weight:600; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:.3rem;}
+  .field input, .field select{
+    width:100%; border:none; border-bottom:1px solid var(--line); background:transparent;
+    font-family:'IBM Plex Sans', sans-serif; font-size:14px; color:var(--text);
+    padding:.35rem .1rem; outline:none;
+  }
+  .field input:focus, .field select:focus{border-bottom:1.5px solid var(--gold);}
+  .stamp{
+    position:absolute; top:1.6rem; right:2.5rem;
+    width:96px; height:96px; border:2px dashed var(--sage);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    transform:rotate(-8deg); text-align:center; padding:6px;
+    font-family:'IBM Plex Mono', monospace; font-size:9px; color:var(--sage);
+    letter-spacing:.04em; line-height:1.3; text-transform:uppercase;
+    transition:opacity .3s;
+  }
+  .stamp.saving{color:var(--gold); border-color:var(--gold);}
+  .stamp .stamp-icon{font-size:16px; margin-bottom:2px;}
+
+  .tabs{
+    display:flex; gap:2px; padding:1.25rem 2.5rem 0 2.5rem; flex-wrap:wrap;
+  }
+  .tab{
+    font-family:'IBM Plex Sans', sans-serif; font-size:13px; font-weight:500;
+    background:var(--paper-edge); color:var(--ink-soft);
+    border:1px solid var(--line); border-bottom:none;
+    padding:.6rem 1.1rem; cursor:pointer;
+    clip-path:polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    margin-right:-6px;
+  }
+  .tab.active{background:var(--ink); color:var(--gold-light); position:relative; z-index:2;}
+  .tab-num{font-family:'IBM Plex Mono', monospace; margin-right:.4rem; opacity:.7;}
+
+  .panel{
+    background:var(--white); border:1px solid var(--line); border-top:3px solid var(--ink);
+    margin:0 2.5rem; padding:1.75rem 2rem; position:relative; z-index:1;
+  }
+  .panel h2{font-size:19px; margin-bottom:.25rem;}
+  .panel .desc{font-size:12.5px; color:var(--muted); margin-bottom:1.25rem; font-style:italic;}
+
+  table{width:100%; border-collapse:collapse; font-size:13px;}
+  thead th{
+    background:var(--ink); color:var(--gold-light); text-align:left;
+    padding:.55rem .6rem; font-weight:500; font-size:11.5px; text-transform:uppercase; letter-spacing:.03em;
+    white-space:nowrap;
+  }
+  tbody td{border:1px solid var(--line); padding:0; vertical-align:middle;}
+  tbody tr:nth-child(even) td{background:#FAF8F2;}
+  tbody td input, tbody td select, tbody td textarea{
+    width:100%; border:none; background:transparent; padding:.5rem .55rem;
+    font-family:'IBM Plex Sans', sans-serif; font-size:13px; color:var(--text); outline:none; resize:vertical;
+  }
+  tbody td input:focus, tbody td select:focus, tbody td textarea:focus{background:var(--sage-bg);}
+  .num-col{font-family:'IBM Plex Mono', monospace; color:var(--muted); text-align:center; width:34px;}
+  .del-col{width:38px; text-align:center;}
+  .btn-del{
+    border:none; background:none; color:var(--maroon); cursor:pointer; font-size:15px; line-height:1;
+    padding:.4rem; opacity:.55;
+  }
+  .btn-del:hover{opacity:1;}
+
+  .toolbar{display:flex; justify-content:space-between; align-items:center; margin-top:1rem; flex-wrap:wrap; gap:.6rem;}
+  .btn{
+    font-family:'IBM Plex Sans', sans-serif; font-size:13px; font-weight:500;
+    border:1px solid var(--ink); background:var(--white); color:var(--ink);
+    padding:.5rem 1rem; border-radius:3px; cursor:pointer;
+  }
+  .btn:hover{background:var(--ink); color:var(--gold-light);}
+  .btn-gold{border-color:var(--gold); color:var(--gold); }
+  .btn-gold:hover{background:var(--gold); color:var(--white);}
+  .btn-maroon{border-color:var(--maroon); color:var(--maroon);}
+  .btn-maroon:hover{background:var(--maroon); color:var(--white);}
+
+  .section-sub{font-family:'Source Serif 4', serif; font-size:15px; color:var(--ink); margin:1.5rem 0 .6rem 0; font-weight:600;}
+  .section-sub:first-of-type{margin-top:0;}
+
+  .guide-box{
+    background:var(--sage-bg); border:1px solid var(--sage); border-left:3px solid var(--sage);
+    border-radius:3px; padding:1rem 1.1rem; margin-bottom:1.25rem; font-size:12.5px; line-height:1.6;
+  }
+  .guide-title{font-family:'Source Serif 4', serif; font-size:15px; font-weight:600; color:var(--ink); margin-bottom:.6rem;}
+  .guide-rule{color:var(--text); margin-bottom:.5rem;}
+  .guide-scale{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.3rem;}
+  .scale-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; background:var(--white);
+    border:1px solid var(--sage); color:var(--sage); padding:.25rem .55rem; border-radius:12px;
+  }
+  .guide-aspects{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.7rem; margin-top:.7rem;}
+  .guide-aspect{background:var(--white); border:1px solid var(--line); border-radius:3px; padding:.65rem .75rem;}
+  .ga-title{font-weight:600; color:var(--ink-soft); font-size:12.5px; margin-bottom:.3rem;}
+  .ga-indicators{color:var(--text); margin-bottom:.35rem;}
+  .ga-example{color:var(--muted); font-style:italic;}
+
+  .pd-form{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:1rem 1.5rem; margin-bottom:1.25rem; background:var(--sage-bg); padding:1.1rem; border-radius:4px;
+  }
+  .pd-form .field-full{grid-column:1/-1;}
+  .aspect-row{display:grid; grid-template-columns:150px 1fr; gap:0; border:1px solid var(--line); margin-bottom:-1px;}
+  .aspect-row .aspect-label{background:var(--paper-edge); padding:.6rem .7rem; font-size:12.5px; font-weight:600; color:var(--ink-soft); display:flex; align-items:center;}
+  .aspect-row textarea{border:none; padding:.6rem .7rem; font-family:'IBM Plex Sans',sans-serif; font-size:13px; outline:none; resize:vertical; min-height:44px;}
+  .aspect-row textarea:focus{background:var(--sage-bg);}
+
+  .entry-card{border:1px solid var(--line); border-left:3px solid var(--gold); padding:.9rem 1rem; margin-bottom:.7rem; border-radius:0 3px 3px 0; background:#FEFDFA;}
+  .entry-card .entry-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:.4rem;}
+  .entry-card .entry-title{font-weight:600; font-size:13.5px; color:var(--ink);}
+  .entry-card .entry-meta{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted);}
+  .entry-card .entry-body{font-size:12.5px; color:var(--text); line-height:1.5;}
+  .entry-card .entry-actions{margin-top:.5rem; display:flex; gap:.5rem;}
+  .entry-card .entry-actions button{font-size:11px; padding:.25rem .6rem;}
+
+  .empty-note{font-size:12.5px; color:var(--muted); font-style:italic; padding:1rem 0;}
+
+  .summary-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.75rem; margin-bottom:1.25rem;}
+  .metric{background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:.75rem .9rem;}
+  .metric .m-label{font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:.2rem;}
+  .metric .m-value{font-family:'Source Serif 4', serif; font-size:22px; color:var(--ink); font-weight:600;}
+
+  textarea.wide{width:100%; min-height:90px; border:1px solid var(--line); border-radius:3px; padding:.7rem; font-family:'IBM Plex Sans',sans-serif; font-size:13px; outline:none; resize:vertical;}
+  textarea.wide:focus{border-color:var(--gold);}
+
+  .footer-bar{padding:1.5rem 2.5rem 0 2.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem;}
+  .footer-bar .hint{font-size:11.5px; color:var(--muted);}
+
+  @media print{
+    .tabs, .toolbar, .btn, .stamp, .footer-bar{display:none !important;}
+    .panel{display:block !important; border:none; margin:0; box-shadow:none;}
+    .app{border:none;}
+  }
+  @media (max-width:640px){
+    .masthead, .panel, .tabs, .footer-bar{padding-left:1rem; padding-right:1rem;}
+    .panel{margin:0 1rem;}
+    .stamp{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <div class="stamp" id="stamp">
+    <div>
+      <div class="stamp-icon">&#128220;</div>
+      <div id="stampText">Tersimpan<br>otomatis</div>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <div class="eyebrow">Kurikulum Merdeka &middot; Permendikdasmen No. 11/2025</div>
+    <h1>Buku Pendampingan Guru Wali</h1>
+    <div class="sub">Catatan digital pendampingan murid — tersimpan otomatis di perangkat ini</div>
+
+    <div class="profil-grid">
+      <div class="field"><label>Nama Sekolah</label><input id="p-sekolah" placeholder="cth. SMP N 1 MOJOKERTO"></div>
+      <div class="field"><label>Nama Guru Wali</label><input id="p-guru" placeholder="cth. Cipto Kuswinadi, S.Pd., M.M."></div>
+      <div class="field"><label>Guru Bidang Studi</label><input id="p-bidang" placeholder="cth. IPS"></div>
+      <div class="field"><label>Kelas / Murid Dampingan</label><input id="p-kelas" placeholder="cth. VII, VIII, IX"></div>
+      <div class="field"><label>Tahun Ajaran</label><input id="p-tahun" placeholder="cth. 2026/2027"></div>
+      <div class="field"><label>Semester</label>
+        <select id="p-semester">
+          <option value="">Pilih semester</option>
+          <option value="Ganjil">Ganjil</option>
+          <option value="Genap">Genap</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-tab="murid"><span class="tab-num">01</span>Identitas Murid</div>
+    <div class="tab" data-tab="perkembangan"><span class="tab-num">02</span>Perkembangan Bulanan</div>
+    <div class="tab" data-tab="pendampingan"><span class="tab-num">03</span>Rekap Pendampingan</div>
+    <div class="tab" data-tab="semester"><span class="tab-num">04</span>Laporan Semester</div>
+  </div>
+
+  <div class="panel" id="panel-murid">
+    <h2>Identitas murid dampingan</h2>
+    <div class="desc">Diisi satu kali di awal tahun ajaran untuk seluruh murid yang didampingi.</div>
+    <table>
+      <thead><tr>
+        <th class="num-col">No</th><th style="width:18%">Nama murid</th><th style="width:13%">NIS / NISN</th>
+        <th style="width:9%">Kelas</th><th style="width:6%">L/P</th><th style="width:14%">Kontak orang tua</th>
+        <th>Catatan khusus</th><th class="del-col"></th>
+      </tr></thead>
+      <tbody id="murid-body"></tbody>
+    </table>
+    <div class="toolbar">
+      <button class="btn btn-gold" onclick="addMurid()">+ Tambah murid</button>
+      <span class="hint" id="murid-count"></span>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-perkembangan" style="display:none">
+    <h2>Catatan perkembangan murid (bulanan)</h2>
+    <div class="desc">Pilih murid dan bulan, isi lima aspek pemantauan, lalu simpan.</div>
+
+    <button class="btn" id="guide-toggle" onclick="toggleGuide()" style="margin-bottom:1rem;">&#9432; Lihat panduan pengisian</button>
+
+    <div class="guide-box" id="guide-box" style="display:none">
+      <div class="guide-title">Panduan pengisian indikator perkembangan bulanan</div>
+
+      <div class="guide-rule">
+        <b>Prinsip umum:</b> tulis apa yang diamati secara langsung dan konkret (bukan penilaian/label pada anak), sebutkan konteksnya, dan tutup dengan tindak lanjut bila perlu.
+        Pola sederhana: <i>kondisi yang teramati &rarr; konteks/kejadian &rarr; tindak lanjut</i>.
+        <br>Contoh: <i>"Belum menyerahkan 2 tugas IPS berturut-turut &rarr; mengaku kesulitan mengatur waktu di rumah &rarr; sudah diingatkan dan disepakati jadwal belajar bersama orang tua."</i>
+      </div>
+
+      <div class="guide-scale">
+        <span class="scale-chip">BB &mdash; Belum berkembang</span>
+        <span class="scale-chip">MB &mdash; Mulai berkembang</span>
+        <span class="scale-chip">BSH &mdash; Berkembang sesuai harapan</span>
+        <span class="scale-chip">SB &mdash; Sangat berkembang</span>
+      </div>
+      <div class="guide-rule" style="margin-top:.4rem;">Skala di atas (rujukan asesmen Profil Pelajar Pancasila) bisa dicantumkan di awal deskripsi tiap aspek jika sekolah mensyaratkannya, misalnya: <i>"BSH &mdash; mulai konsisten mengerjakan tugas tepat waktu."</i></div>
+
+      <div class="guide-aspects">
+        <div class="guide-aspect">
+          <div class="ga-title">Akademik</div>
+          <div class="ga-indicators">Yang diamati: pemahaman materi, penyelesaian tugas/PR, partisipasi di kelas, nilai ulangan/formatif, kebiasaan belajar.</div>
+          <div class="ga-example">Contoh: "Nilai ulangan IPS naik dari 68 ke 78; mulai aktif bertanya saat pembahasan materi ekonomi."</div>
+        </div>
+        <div class="guide-aspect">
+          <div class="ga-title">Karakter</div>
+          <div class="ga-indicators">Yang diamati: kejujuran, tanggung jawab, empati terhadap teman, sikap terhadap guru/aturan &mdash; selaras dengan dimensi Profil Pelajar Pancasila.</div>
+          <div class="ga-example">Contoh: "Mengakui sendiri belum mengerjakan tugas piket tanpa diminta; menawarkan bantuan ke teman yang kesulitan."</div>
+        </div>
+        <div class="guide-aspect">
+          <div class="ga-title">Sosial-emosional</div>
+          <div class="ga-indicators">Yang diamati: interaksi dengan teman sebaya, pengelolaan emosi saat menghadapi masalah, kepercayaan diri, keterbukaan bercerita.</div>
+          <div class="ga-example">Contoh: "Sempat menarik diri dari kelompok setelah berselisih dengan teman; sudah mau bercerita saat didekati secara personal."</div>
+        </div>
+        <div class="guide-aspect">
+          <div class="ga-title">Kedisiplinan</div>
+          <div class="ga-indicators">Yang diamati: kehadiran, ketepatan waktu masuk kelas, kepatuhan pada tata tertib sekolah, kelengkapan atribut/perlengkapan.</div>
+          <div class="ga-example">Contoh: "Terlambat 3 kali dalam sebulan, biasanya karena mengantar adik; sudah dikoordinasikan dengan orang tua."</div>
+        </div>
+        <div class="guide-aspect">
+          <div class="ga-title">Potensi & minat</div>
+          <div class="ga-indicators">Yang diamati: bakat yang menonjol, keikutsertaan ekstrakurikuler/lomba, cita-cita, area yang bisa dikembangkan lebih lanjut.</div>
+          <div class="ga-example">Contoh: "Menunjukkan minat kuat pada debat; disarankan bergabung ekstrakurikuler debat semester depan."</div>
+        </div>
+      </div>
+
+      <div class="guide-rule" style="margin-top:.6rem;">
+        <b>Tindak lanjut</b> diisi hanya bila ada langkah konkret yang sudah/akan dilakukan (mis. komunikasi orang tua, rujukan ke guru BK, kesepakatan dengan murid). <b>Keterangan tambahan</b> untuk hal di luar 5 aspek di atas yang perlu dicatat, misalnya kondisi kesehatan atau situasi keluarga yang relevan.
+      </div>
+    </div>
+
+    <div class="pd-form">
+      <div class="field"><label>Nama murid</label><select id="pd-murid"></select></div>
+      <div class="field"><label>Bulan / periode</label><input type="month" id="pd-bulan"></div>
+      <div class="field field-full">
+        <div class="aspect-row"><div class="aspect-label">Akademik</div><textarea id="pd-akademik" placeholder="Perkembangan capaian belajar..."></textarea></div>
+        <div class="aspect-row"><div class="aspect-label">Karakter</div><textarea id="pd-karakter" placeholder="Kejujuran, tanggung jawab, empati..."></textarea></div>
+        <div class="aspect-row"><div class="aspect-label">Sosial-emosional</div><textarea id="pd-sosial" placeholder="Interaksi dengan teman, pengelolaan emosi..."></textarea></div>
+        <div class="aspect-row"><div class="aspect-label">Kedisiplinan</div><textarea id="pd-disiplin" placeholder="Ketepatan waktu, kepatuhan aturan..."></textarea></div>
+        <div class="aspect-row"><div class="aspect-label">Potensi & minat</div><textarea id="pd-potensi" placeholder="Bakat, minat, ekstrakurikuler..."></textarea></div>
+      </div>
+      <div class="field field-full"><label>Tindak lanjut yang dilakukan</label><textarea class="wide" id="pd-tindaklanjut" style="min-height:60px"></textarea></div>
+      <div class="field field-full"><label>Keterangan tambahan</label><textarea class="wide" id="pd-keterangan" style="min-height:50px"></textarea></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-gold" onclick="savePerkembangan()">Simpan catatan bulan ini</button>
+      <span class="hint" id="pd-status"></span>
+    </div>
+    <div class="section-sub">Riwayat catatan</div>
+    <div class="field" style="max-width:260px; margin-bottom:.8rem;">
+      <label>Tampilkan riwayat untuk</label>
+      <select id="pd-filter-murid" onchange="renderPerkembanganList()">
+        <option value="">Semua murid</option>
+      </select>
+    </div>
+    <div id="perkembangan-list"></div>
+  </div>
+
+  <div class="panel" id="panel-pendampingan" style="display:none">
+    <h2>Rekap pertemuan / pendampingan dengan murid</h2>
+    <div class="desc">Catat setiap sesi pendampingan, individu maupun kelompok.</div>
+    <table>
+      <thead><tr>
+        <th class="num-col">No</th><th style="width:12%">Tanggal</th><th style="width:16%">Nama murid</th>
+        <th style="width:11%">Format</th><th style="width:23%">Topik / masalah dibahas</th>
+        <th style="width:18%">Tindak lanjut</th><th>Keterangan</th><th class="del-col"></th>
+      </tr></thead>
+      <tbody id="pendampingan-body"></tbody>
+    </table>
+    <div class="toolbar">
+      <button class="btn btn-gold" onclick="addPendampingan()">+ Tambah pertemuan</button>
+      <span class="hint" id="pendampingan-count"></span>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-semester" style="display:none">
+    <h2>Laporan pertanggungjawaban pendampingan (semester)</h2>
+    <div class="desc">Rekap otomatis dari data pendampingan, dilengkapi catatan naratif.</div>
+
+    <div class="summary-grid">
+      <div class="metric"><div class="m-label">Total murid dampingan</div><div class="m-value" id="sum-murid">0</div></div>
+      <div class="metric"><div class="m-label">Total sesi pendampingan</div><div class="m-value" id="sum-sesi">0</div></div>
+      <div class="metric"><div class="m-label">Sesi klasikal</div><div class="m-value" id="sum-klasikal">0</div></div>
+      <div class="metric"><div class="m-label">Sesi individu</div><div class="m-value" id="sum-individu">0</div></div>
+    </div>
+
+    <div class="section-sub">A. Rekapitulasi per bulan</div>
+    <table>
+      <thead><tr><th>Bulan</th><th>Pendampingan klasikal</th><th>Pendampingan individu</th><th>% Kehadiran murid</th><th>Catatan penting</th></tr></thead>
+      <tbody id="semester-body"></tbody>
+    </table>
+    <div class="toolbar">
+      <button class="btn" onclick="refreshSemesterTable()">&#8635; Hitung ulang dari rekap pendampingan</button>
+    </div>
+
+    <div class="section-sub">B. Ringkasan perkembangan per murid (dari catatan bulanan)</div>
+    <table>
+      <thead><tr><th>Nama murid</th><th style="width:14%">Jumlah catatan</th><th style="width:22%">Bulan tercakup</th><th>Catatan terbaru</th><th style="width:8%"></th></tr></thead>
+      <tbody id="perkembangan-summary-body"></tbody>
+    </table>
+
+    <div class="section-sub">C. Ringkasan temuan umum</div>
+    <textarea class="wide" id="sem-temuan" placeholder="Poin-poin utama hasil pemantauan dan pendampingan selama satu semester..."></textarea>
+
+    <div class="section-sub">D. Rekomendasi / tindak lanjut</div>
+    <textarea class="wide" id="sem-rekomendasi" placeholder="Rekomendasi untuk semester berikutnya..."></textarea>
+
+    <div class="toolbar">
+      <button class="btn btn-gold" onclick="saveSemesterNotes()">Simpan catatan</button>
+      <span class="hint" id="sem-status"></span>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <span class="hint">Data tersimpan otomatis di penyimpanan pribadi perangkat ini.</span>
+    <div style="display:flex; gap:.5rem;">
+      <button class="btn" onclick="window.print()">Cetak tab ini</button>
+      <button class="btn btn-maroon" onclick="resetAll()">Hapus semua data</button>
+    </div>
+  </div>
+
+  <div class="footer-bar" style="padding-top:.5rem; margin-top:.5rem; border-top:1px solid var(--line);">
+    <span class="hint" style="font-family:'IBM Plex Mono', monospace;">Pengembang: Cipto Kuswinadi, S.Pd., M.M. &middot; Pengajar SMP N 1 Mojokerto</span>
+  </div>
+
+</div>
+
+<script>
+let state = {
+  profil: {},
+  murid: [],
+  perkembangan: [],
+  pendampingan: [],
+  semesterNotes: { monthly: {}, temuan: '', rekomendasi: '' }
+};
+
+function uid(){ return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8); }
+
+async function loadKey(key, fallback){
+  try{
+    const res = await window.storage.get(key, false);
+    if(res && res.value) return JSON.parse(res.value);
+    return fallback;
+  }catch(e){ return fallback; }
+}
+
+function toggleGuide(){
+  const box = document.getElementById('guide-box');
+  const btn = document.getElementById('guide-toggle');
+  const showing = box.style.display !== 'none';
+  box.style.display = showing ? 'none' : 'block';
+  btn.innerHTML = showing ? '&#9432; Lihat panduan pengisian' : '&#9432; Sembunyikan panduan';
+}
+
+function renderPerkembanganSummary(){
+  const body = document.getElementById('perkembangan-summary-body');
+  if(!body) return;
+  if(state.murid.length === 0){
+    body.innerHTML = '<tr><td colspan="5" class="empty-note">Belum ada murid dampingan terdaftar.</td></tr>';
+    return;
+  }
+  body.innerHTML = state.murid.map(m=>{
+    const entries = state.perkembangan.filter(p=>p.muridId === m.id).sort((a,b)=>(a.bulan||'').localeCompare(b.bulan||''));
+    const bulanList = entries.map(e=>e.bulan).filter(Boolean).join(', ') || '&mdash;';
+    const last = entries[entries.length-1];
+    let terbaru = '<i style="color:var(--muted)">Belum ada catatan</i>';
+    if(last){
+      const snippet = last.tindaklanjut || last.akademik || last.karakter || last.sosial || last.disiplin || last.potensi || '';
+      terbaru = `<span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted);">${last.bulan}</span> &mdash; ${escapeHtml(snippet).slice(0,90)}${snippet.length>90?'&hellip;':''}`;
+    }
+    return `<tr>
+      <td style="padding:.5rem .6rem; font-weight:500;">${escapeHtml(m.nama || '(tanpa nama)')}</td>
+      <td style="padding:.5rem .6rem; text-align:center;">${entries.length}</td>
+      <td style="padding:.5rem .6rem; font-size:11.5px;">${bulanList}</td>
+      <td style="padding:.5rem .6rem;">${terbaru}</td>
+      <td style="padding:.5rem .6rem; text-align:center;"><button class="btn" style="font-size:11px; padding:.25rem .5rem;" onclick="viewMuridHistory('${m.id}')">Lihat</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function viewMuridHistory(muridId){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelector('.tab[data-tab="perkembangan"]').classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+  document.getElementById('panel-perkembangan').style.display='block';
+  renderPerkembanganMuridOptions();
+  document.getElementById('pd-filter-murid').value = muridId;
+  renderPerkembanganList();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+let saveTimer = null;
+async function saveKey(key, value){
+  showStamp('saving');
+  try{
+    await window.storage.set(key, JSON.stringify(value), false);
+    showStamp('saved');
+  }catch(e){
+    console.error('Storage error', e);
+    showStamp('error');
+  }
+}
+
+function showStamp(mode){
+  const el = document.getElementById('stamp');
+  const txt = document.getElementById('stampText');
+  clearTimeout(saveTimer);
+  if(mode === 'saving'){
+    el.classList.add('saving');
+    txt.innerHTML = 'Menyimpan...';
+  } else if(mode === 'error'){
+    txt.innerHTML = 'Gagal<br>menyimpan';
+  } else {
+    el.classList.add('saving');
+    txt.innerHTML = 'Tersimpan<br>otomatis';
+    saveTimer = setTimeout(()=>{ el.classList.remove('saving'); }, 900);
+  }
+}
+
+async function init(){
+  state.profil = await loadKey('profil', {});
+  state.murid = await loadKey('murid-list', []);
+  state.perkembangan = await loadKey('perkembangan-log', []);
+  state.pendampingan = await loadKey('pendampingan-log', []);
+  state.semesterNotes = await loadKey('semester-notes', { monthly:{}, temuan:'', rekomendasi:'' });
+
+  document.getElementById('p-sekolah').value = state.profil.sekolah || '';
+  document.getElementById('p-guru').value = state.profil.guru || '';
+  document.getElementById('p-bidang').value = state.profil.bidang || '';
+  document.getElementById('p-kelas').value = state.profil.kelas || '';
+  document.getElementById('p-tahun').value = state.profil.tahun || '';
+  document.getElementById('p-semester').value = state.profil.semester || '';
+
+  ['p-sekolah','p-guru','p-bidang','p-kelas','p-tahun','p-semester'].forEach(id=>{
+    document.getElementById(id).addEventListener('change', saveProfil);
+  });
+
+  renderMurid();
+  renderPerkembanganMuridOptions();
+  renderPerkembanganList();
+  renderPendampingan();
+  refreshSemesterTable();
+  document.getElementById('sem-temuan').value = state.semesterNotes.temuan || '';
+  document.getElementById('sem-rekomendasi').value = state.semesterNotes.rekomendasi || '';
+}
+
+function saveProfil(){
+  state.profil = {
+    sekolah: document.getElementById('p-sekolah').value,
+    guru: document.getElementById('p-guru').value,
+    bidang: document.getElementById('p-bidang').value,
+    kelas: document.getElementById('p-kelas').value,
+    tahun: document.getElementById('p-tahun').value,
+    semester: document.getElementById('p-semester').value,
+  };
+  saveKey('profil', state.profil);
+}
+
+document.getElementById('tabs').addEventListener('click', (e)=>{
+  const tab = e.target.closest('.tab');
+  if(!tab) return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+  document.getElementById('panel-' + tab.dataset.tab).style.display='block';
+  if(tab.dataset.tab === 'perkembangan') renderPerkembanganMuridOptions();
+  if(tab.dataset.tab === 'pendampingan') renderPendampingan();
+  if(tab.dataset.tab === 'semester') refreshSemesterTable();
+});
+
+function renderMurid(){
+  const body = document.getElementById('murid-body');
+  body.innerHTML = '';
+  state.murid.forEach((m, i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="num-col">${i+1}</td>
+      <td><input value="${escapeAttr(m.nama)}" data-field="nama" placeholder="Nama murid"></td>
+      <td><input value="${escapeAttr(m.nis)}" data-field="nis" placeholder="NIS/NISN"></td>
+      <td><input value="${escapeAttr(m.kelas)}" data-field="kelas" placeholder="Kelas"></td>
+      <td>
+        <select data-field="lp">
+          <option value="" ${m.lp===''?'selected':''}></option>
+          <option value="L" ${m.lp==='L'?'selected':''}>L</option>
+          <option value="P" ${m.lp==='P'?'selected':''}>P</option>
+        </select>
+      </td>
+      <td><input value="${escapeAttr(m.kontak)}" data-field="kontak" placeholder="No. HP orang tua"></td>
+      <td><input value="${escapeAttr(m.catatan)}" data-field="catatan" placeholder="Catatan khusus"></td>
+      <td class="del-col"><button class="btn-del" title="Hapus" onclick="deleteMurid('${m.id}')">&times;</button></td>
+    `;
+    tr.querySelectorAll('[data-field]').forEach(inp=>{
+      inp.addEventListener('change', ()=>{
+        m[inp.dataset.field] = inp.value;
+        saveKey('murid-list', state.murid);
+        if(document.getElementById('panel-perkembangan').style.display !== 'none') renderPerkembanganMuridOptions();
+      });
+    });
+    body.appendChild(tr);
+  });
+  document.getElementById('murid-count').textContent = state.murid.length + ' murid terdaftar';
+}
+
+function addMurid(){
+  state.murid.push({ id: uid(), nama:'', nis:'', kelas:'', lp:'', kontak:'', catatan:'' });
+  saveKey('murid-list', state.murid);
+  renderMurid();
+}
+
+function deleteMurid(id){
+  if(!confirm('Hapus murid ini dari daftar dampingan?')) return;
+  state.murid = state.murid.filter(m=>m.id !== id);
+  saveKey('murid-list', state.murid);
+  renderMurid();
+  renderPerkembanganMuridOptions();
+}
+
+function renderPerkembanganMuridOptions(){
+  const sel = document.getElementById('pd-murid');
+  const current = sel.value;
+  const optionsHtml = state.murid.map(m=>`<option value="${m.id}">${escapeHtml(m.nama || '(tanpa nama)')}</option>`).join('');
+  sel.innerHTML = '<option value="">Pilih murid...</option>' + optionsHtml;
+  if(current) sel.value = current;
+
+  const filterSel = document.getElementById('pd-filter-murid');
+  const filterCurrent = filterSel.value;
+  filterSel.innerHTML = '<option value="">Semua murid</option>' + optionsHtml;
+  if(filterCurrent) filterSel.value = filterCurrent;
+
+  if(!document.getElementById('pd-bulan').value){
+    const now = new Date();
+    document.getElementById('pd-bulan').value = now.toISOString().slice(0,7);
+  }
+}
+
+function savePerkembangan(){
+  const muridId = document.getElementById('pd-murid').value;
+  const bulan = document.getElementById('pd-bulan').value;
+  const status = document.getElementById('pd-status');
+  if(!muridId || !bulan){
+    status.textContent = 'Pilih murid dan bulan terlebih dahulu.';
+    status.style.color = 'var(--maroon)';
+    return;
+  }
+  const entry = {
+    akademik: document.getElementById('pd-akademik').value,
+    karakter: document.getElementById('pd-karakter').value,
+    sosial: document.getElementById('pd-sosial').value,
+    disiplin: document.getElementById('pd-disiplin').value,
+    potensi: document.getElementById('pd-potensi').value,
+    tindaklanjut: document.getElementById('pd-tindaklanjut').value,
+    keterangan: document.getElementById('pd-keterangan').value,
+  };
+  let existing = state.perkembangan.find(p=>p.muridId===muridId && p.bulan===bulan);
+  if(existing){
+    Object.assign(existing, entry);
+  } else {
+    state.perkembangan.push({ id: uid(), muridId, bulan, ...entry });
+  }
+  saveKey('perkembangan-log', state.perkembangan);
+  status.textContent = 'Tersimpan.';
+  status.style.color = 'var(--sage)';
+  renderPerkembanganList();
+  ['pd-akademik','pd-karakter','pd-sosial','pd-disiplin','pd-potensi','pd-tindaklanjut','pd-keterangan'].forEach(id=>document.getElementById(id).value='');
+}
+
+function renderPerkembanganList(){
+  const wrap = document.getElementById('perkembangan-list');
+  const filterId = document.getElementById('pd-filter-murid') ? document.getElementById('pd-filter-murid').value : '';
+  const filtered = filterId ? state.perkembangan.filter(p=>p.muridId === filterId) : state.perkembangan;
+  if(filtered.length === 0){
+    wrap.innerHTML = '<div class="empty-note">Belum ada catatan perkembangan tersimpan.</div>';
+    return;
+  }
+  const sorted = [...filtered].sort((a,b)=> (b.bulan||'').localeCompare(a.bulan||''));
+  wrap.innerHTML = sorted.map(entry=>{
+    const murid = state.murid.find(m=>m.id===entry.muridId);
+    const nama = murid ? (murid.nama || '(tanpa nama)') : '(murid dihapus)';
+    const parts = [];
+    if(entry.akademik) parts.push('<b>Akademik:</b> ' + escapeHtml(entry.akademik));
+    if(entry.karakter) parts.push('<b>Karakter:</b> ' + escapeHtml(entry.karakter));
+    if(entry.sosial) parts.push('<b>Sosial-emosional:</b> ' + escapeHtml(entry.sosial));
+    if(entry.disiplin) parts.push('<b>Kedisiplinan:</b> ' + escapeHtml(entry.disiplin));
+    if(entry.potensi) parts.push('<b>Potensi & minat:</b> ' + escapeHtml(entry.potensi));
+    if(entry.tindaklanjut) parts.push('<b>Tindak lanjut:</b> ' + escapeHtml(entry.tindaklanjut));
+    return `<div class="entry-card">
+      <div class="entry-head">
+        <div class="entry-title">${escapeHtml(nama)}</div>
+        <div class="entry-meta">${entry.bulan || ''}</div>
+      </div>
+      <div class="entry-body">${parts.join('<br>') || '<i>Belum ada detail.</i>'}</div>
+      <div class="entry-actions">
+        <button class="btn" onclick="editPerkembangan('${entry.id}')">Edit</button>
+        <button class="btn btn-maroon" onclick="deletePerkembangan('${entry.id}')">Hapus</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function editPerkembangan(id){
+  const entry = state.perkembangan.find(p=>p.id===id);
+  if(!entry) return;
+  document.getElementById('pd-murid').value = entry.muridId;
+  document.getElementById('pd-bulan').value = entry.bulan;
+  document.getElementById('pd-akademik').value = entry.akademik || '';
+  document.getElementById('pd-karakter').value = entry.karakter || '';
+  document.getElementById('pd-sosial').value = entry.sosial || '';
+  document.getElementById('pd-disiplin').value = entry.disiplin || '';
+  document.getElementById('pd-potensi').value = entry.potensi || '';
+  document.getElementById('pd-tindaklanjut').value = entry.tindaklanjut || '';
+  document.getElementById('pd-keterangan').value = entry.keterangan || '';
+  window.scrollTo({top: document.getElementById('panel-perkembangan').offsetTop - 20, behavior:'smooth'});
+}
+
+function deletePerkembangan(id){
+  if(!confirm('Hapus catatan perkembangan ini?')) return;
+  state.perkembangan = state.perkembangan.filter(p=>p.id !== id);
+  saveKey('perkembangan-log', state.perkembangan);
+  renderPerkembanganList();
+}
+
+function renderPendampingan(){
+  const body = document.getElementById('pendampingan-body');
+  body.innerHTML = '';
+  const muridOptions = state.murid.map(m=>`<option value="${m.id}">${escapeHtml(m.nama || '(tanpa nama)')}</option>`).join('');
+  state.pendampingan.forEach((p,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="num-col">${i+1}</td>
+      <td><input type="date" value="${p.tanggal || ''}" data-field="tanggal"></td>
+      <td><select data-field="muridId"><option value="">Pilih murid...</option>${muridOptions}</select></td>
+      <td>
+        <select data-field="format">
+          <option value="Individu" ${p.format==='Individu'?'selected':''}>Individu</option>
+          <option value="Kelompok" ${p.format==='Kelompok'?'selected':''}>Kelompok</option>
+          <option value="Klasikal" ${p.format==='Klasikal'?'selected':''}>Klasikal</option>
+        </select>
+      </td>
+      <td><input value="${escapeAttr(p.topik)}" data-field="topik" placeholder="Topik / masalah"></td>
+      <td><input value="${escapeAttr(p.tindaklanjut)}" data-field="tindaklanjut" placeholder="Tindak lanjut"></td>
+      <td><input value="${escapeAttr(p.keterangan)}" data-field="keterangan" placeholder="Keterangan"></td>
+      <td class="del-col"><button class="btn-del" title="Hapus" onclick="deletePendampingan('${p.id}')">&times;</button></td>
+    `;
+    tr.querySelector('[data-field="muridId"]').value = p.muridId || '';
+    tr.querySelectorAll('[data-field]').forEach(inp=>{
+      inp.addEventListener('change', ()=>{
+        p[inp.dataset.field] = inp.value;
+        saveKey('pendampingan-log', state.pendampingan);
+      });
+    });
+    body.appendChild(tr);
+  });
+  document.getElementById('pendampingan-count').textContent = state.pendampingan.length + ' pertemuan tercatat';
+}
+
+function addPendampingan(){
+  state.pendampingan.push({ id: uid(), tanggal:'', muridId:'', format:'Individu', topik:'', tindaklanjut:'', keterangan:'' });
+  saveKey('pendampingan-log', state.pendampingan);
+  renderPendampingan();
+}
+
+function deletePendampingan(id){
+  if(!confirm('Hapus catatan pertemuan ini?')) return;
+  state.pendampingan = state.pendampingan.filter(p=>p.id !== id);
+  saveKey('pendampingan-log', state.pendampingan);
+  renderPendampingan();
+}
+
+function refreshSemesterTable(){
+  document.getElementById('sum-murid').textContent = state.murid.length;
+  document.getElementById('sum-sesi').textContent = state.pendampingan.length;
+  document.getElementById('sum-klasikal').textContent = state.pendampingan.filter(p=>p.format==='Klasikal').length;
+  document.getElementById('sum-individu').textContent = state.pendampingan.filter(p=>p.format==='Individu' || p.format==='Kelompok').length;
+  renderPerkembanganSummary();
+
+  const counts = {};
+  state.pendampingan.forEach(p=>{
+    if(!p.tanggal) return;
+    const bulan = p.tanggal.slice(0,7);
+    if(!counts[bulan]) counts[bulan] = { klasikal:0, individu:0 };
+    if(p.format === 'Klasikal') counts[bulan].klasikal++;
+    else counts[bulan].individu++;
+  });
+  Object.keys(counts).forEach(bulan=>{
+    if(!state.semesterNotes.monthly[bulan]) state.semesterNotes.monthly[bulan] = { kehadiran:'', catatan:'' };
+  });
+
+  const body = document.getElementById('semester-body');
+  const bulanKeys = Object.keys(state.semesterNotes.monthly).sort();
+  if(bulanKeys.length === 0){
+    body.innerHTML = '<tr><td colspan="5" class="empty-note">Belum ada data bulan. Tambahkan pertemuan di tab Rekap Pendampingan.</td></tr>';
+    return;
+  }
+  body.innerHTML = '';
+  bulanKeys.forEach(bulan=>{
+    const c = counts[bulan] || { klasikal:0, individu:0 };
+    const note = state.semesterNotes.monthly[bulan];
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="padding:.5rem .6rem; font-family:'IBM Plex Mono',monospace;">${bulan}</td>
+      <td style="padding:.5rem .6rem; text-align:center;">${c.klasikal}</td>
+      <td style="padding:.5rem .6rem; text-align:center;">${c.individu}</td>
+      <td><input value="${escapeAttr(note.kehadiran)}" data-field="kehadiran" placeholder="cth. 92%"></td>
+      <td><input value="${escapeAttr(note.catatan)}" data-field="catatan" placeholder="Catatan penting"></td>
+    `;
+    tr.querySelectorAll('[data-field]').forEach(inp=>{
+      inp.addEventListener('change', ()=>{
+        note[inp.dataset.field] = inp.value;
+        saveKey('semester-notes', state.semesterNotes);
+      });
+    });
+    body.appendChild(tr);
+  });
+}
+
+function saveSemesterNotes(){
+  state.semesterNotes.temuan = document.getElementById('sem-temuan').value;
+  state.semesterNotes.rekomendasi = document.getElementById('sem-rekomendasi').value;
+  saveKey('semester-notes', state.semesterNotes);
+  const status = document.getElementById('sem-status');
+  status.textContent = 'Tersimpan.';
+  status.style.color = 'var(--sage)';
+}
+
+function escapeHtml(s){
+  if(!s) return '';
+  return String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+}
+function escapeAttr(s){
+  if(!s) return '';
+  return String(s).replace(/"/g, '&quot;');
+}
+
+async function resetAll(){
+  if(!confirm('Ini akan menghapus SEMUA data (identitas murid, catatan perkembangan, rekap pendampingan, dan catatan semester) di perangkat ini. Lanjutkan?')) return;
+  const keys = ['profil','murid-list','perkembangan-log','pendampingan-log','semester-notes'];
+  for(const k of keys){
+    try{ await window.storage.delete(k, false); }catch(e){}
+  }
+  state = { profil:{}, murid:[], perkembangan:[], pendampingan:[], semesterNotes:{monthly:{},temuan:'',rekomendasi:''} };
+  location.reload();
+}
+
+init();
+</script>
+</body>
+</html>
